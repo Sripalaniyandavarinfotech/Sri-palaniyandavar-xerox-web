@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  QR poster for the counter: "Print from your phone".
+  Open this file in Chrome, press Ctrl+P, choose A4, Margins: None, tick "Background graphics", Print.
+  The QR code is made here from LINK below; change LINK to change where it points.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Print QR Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@500;700;800&family=Mukta+Malar:wght@500;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --peacock: #0b5e66; --peacock-deep: #073f45; --marigold: #f6a91b;
+    --marigold-soft: #fff4dc; --ink: #13262a; --muted: #4b6166; --paper: #fffdf8;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #d9dedd; }
+  body { font-family: "Mukta Malar", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet {
+    width: 210mm; height: 297mm; margin: 10mm auto; background: var(--paper);
+    display: grid; grid-template-rows: auto auto 1fr auto auto; overflow: hidden; position: relative;
+  }
+  @media print { html, body { background: none; } .sheet { margin: 0; } }
+
+  /* Top band */
+  .band { background: var(--peacock-deep); color: #fff; padding: 10mm 14mm 8mm; position: relative; }
+  .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6mm; height: 6mm; background: var(--marigold); }
+  .brand { display: flex; align-items: center; gap: 4mm; font-family: "Anek Tamil", sans-serif; }
+  .brand img { width: 16mm; height: 16mm; border-radius: 50%; background: #fff; }
+  .brand b { font-size: 7mm; line-height: 1.1; display: block; }
+  .brand small { font-size: 4mm; opacity: .85; }
+  h1 { font-family: "Anek Tamil", sans-serif; font-weight: 800; font-size: 14mm; line-height: .95; margin: 6mm 0 2mm; letter-spacing: -.3mm; }
+  h1 em { font-style: normal; color: var(--marigold); }
+  .ta { font-size: 6.5mm; font-weight: 700; opacity: .92; margin: 0; }
+
+  /* QR */
+  .qr-wrap { display: grid; justify-items: center; padding: 11mm 0 2mm; }
+  .qr { background: #fff; padding: 5mm; border-radius: 6mm; border: 1.2mm solid var(--peacock-deep); box-shadow: 0 2mm 0 var(--marigold); }
+  .qr canvas, .qr img { display: block; width: 60mm !important; height: 60mm !important; }
+  .scan { font-family: "Anek Tamil", sans-serif; font-weight: 800; font-size: 7.5mm; margin: 5mm 0 0; color: var(--peacock-deep); }
+  .scan small { display: block; text-align: center; font-size: 4.6mm; color: var(--muted); font-weight: 700; }
+  .link { font-size: 3.6mm; color: var(--muted); margin: 1.5mm 0 0; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 4mm 14mm 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; align-self: start; }
+  .steps li { background: #fff; border: .5mm solid #cfdcdc; border-radius: 4mm; padding: 3mm; text-align: center; }
+  .steps i { font-style: normal; display: grid; place-items: center; width: 10mm; height: 10mm; margin: 0 auto 2mm; border-radius: 50%; background: var(--marigold); font-family: "Anek Tamil", sans-serif; font-weight: 800; font-size: 5.5mm; color: var(--peacock-deep); }
+  .steps b { display: block; font-size: 4.8mm; line-height: 1.15; }
+  .steps small { display: block; font-size: 3.6mm; color: var(--muted); margin-top: 1mm; line-height: 1.25; }
+
+  /* Perks */
+  .perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5mm; margin: 3mm 14mm 4mm; padding: 0; list-style: none; }
+  .perks li { background: var(--marigold-soft); border: .4mm solid #f1d38f; border-radius: 99mm; padding: 1.6mm 4mm; font-size: 3.9mm; font-weight: 700; }
+
+  /* Footer */
+  .foot { background: var(--peacock); color: #fff; padding: 6mm 14mm; display: flex; justify-content: space-between; align-items: center; gap: 6mm; font-size: 3.8mm; }
+  .foot b { font-size: 6mm; font-family: "Anek Tamil", sans-serif; display: block; }
+  .foot .right { text-align: right; }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="band">
+      <div class="brand">
+        <img src="../public/logo.webp" alt="" />
+        <div><b>Sri Palaniyandavar Xerox</b><small>Xerox · Printing · Aadhaar · e-Sevai · Palani</small></div>
+      </div>
+      <h1>Skip the queue.<br /><em>Print from your phone.</em></h1>
+      <p class="ta" lang="ta">வரிசையில் நிற்க வேண்டாம் · போனிலிருந்தே பிரிண்ட்!</p>
+    </header>
+
+    <section class="qr-wrap">
+      <div class="qr" id="qr" role="img" aria-label="QR code to the print page"></div>
+      <p class="scan">Scan with your phone camera<small lang="ta">கேமராவில் ஸ்கேன் செய்யுங்கள்</small></p>
+      <p class="link" id="link-text"></p>
+    </section>
+
+    <ol class="steps">
+      <li><i>1</i><b>Scan the QR</b><small>No app, no login</small></li>
+      <li><i>2</i><b>Choose your PDF or photo</b><small>Pick B&amp;W, colour, copies, double-sided</small></li>
+      <li><i>3</i><b>Show your token</b><small>Collect at the counter</small></li>
+    </ol>
+
+    <ul class="perks">
+      <li>📄 PDF, Word &amp; photos</li>
+      <li>🪪 ID card &amp; passport photos</li>
+      <li>🛡 Every file safety-checked</li>
+      <li>💳 Pay by UPI or cash</li>
+      <li>🗑 Files deleted after printing</li>
+    </ul>
+
+    <footer class="foot">
+      <div><b>📞 72002 59009</b>WhatsApp your file to the same number</div>
+      <div class="right">Rajendra Cross Rd, opp. Sanjay Hospital<br />Indra Nagar, Palani</div>
+    </footer>
+  </main>
+
+<script>
+  // Where the QR points.
+  const LINK = "https://sri-palaniyandavar-xerox.vercel.app/print";
+  document.getElementById("link-text").textContent = LINK.replace(/^https:\/\//, "");
+  new QRCode(document.getElementById("qr"), {
+    text: LINK, width: 600, height: 600,
+    colorDark: "#073f45", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H, // high error correction: still scans if a corner gets dirty
+  });
+</script>
+</body>
+</html>

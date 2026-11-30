@@ -14,12 +14,11 @@ export default function About() {
       <div className="container about-grid">
         <div>
           <header className="sec-head">
-            <h2>A paperwork counter for Palani</h2>
-            <p className="sec-ta" lang="ta">எங்களைப் பற்றி</p>
+            <h2><span lang="ta">எங்களைப் பற்றி</span><span className="en">A paperwork counter for Palani</span></h2>
           </header>
           <div className="about-text">
             <p>
-              We're a xerox and digital service shop on Rajendra Road. Most people come to us for something that needs a
+              We're a xerox and digital service shop on Rajendra Cross Road, opposite Sanjay Hospital. Most people come to us for something that needs a
               computer, a printer and a bit of patience: updating Aadhaar, applying through e-Sevai, paying a bill,
               booking a train, or getting a form printed and copied.
             </p>
@@ -35,9 +34,7 @@ export default function About() {
           <h3>Who comes to the counter</h3>
           <ul>
             {PEOPLE.map(({ en, ta }) => (
-              <li key={en}>
-                <span>{en}<small lang="ta">{ta}</small></span>
-              </li>
+              <li key={en}>{en}<small lang="ta">{ta}</small></li>
             ))}
           </ul>
         </div>

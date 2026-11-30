@@ -15,11 +15,10 @@ const STEPS = [
 
 export default function Steps() {
   return (
-    <section className="section visit" id="visit">
+    <section className="section tint visit" id="visit">
       <div className="container">
         <header className="sec-head">
-          <h2>Before you visit</h2>
-          <p className="sec-ta" lang="ta">வருவதற்கு முன்</p>
+          <h2><span lang="ta">வருவதற்கு முன்</span><span className="en">Before you visit</span></h2>
         </header>
         <ol className="steps">
           {STEPS.map((s, i) => (

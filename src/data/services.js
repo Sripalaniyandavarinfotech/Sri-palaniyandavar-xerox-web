@@ -95,6 +95,7 @@ export const SERVICES = [
   },
   {
     id: "xerox",
+    printOnline: true, // the dialog offers "Print from your phone" (/print)
     icon: "copier",
     featured: true,
     ta: "ஜெராக்ஸ்",
@@ -107,6 +108,7 @@ export const SERVICES = [
   },
   {
     id: "printing",
+    printOnline: true, // the dialog offers "Print from your phone" (/print)
     icon: "printer",
     ta: "பிரிண்ட் & ஸ்கேன்",
     cats: ["docs"],

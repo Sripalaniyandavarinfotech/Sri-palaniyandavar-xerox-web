@@ -1,80 +1,75 @@
-import { PRIMARY_TEL, SITE } from "../data/site";
-import { SERVICES } from "../data/services";
-import { NEEDED, neededPath } from "../data/needed";
-import Brand from "./Brand";
+import { SITE } from "../data/site";
+import { BRANCHES, neededPath } from "../data/needed";
+import { HOURS, hoursLines } from "../data/hours";
 import Logo from "./Logo";
 import SocialLinks from "./SocialLinks";
+import InstallApp from "./InstallApp";
 
-// The services people ask for most, listed in the footer.
-const FOOTER_SERVICES = ["aadhaar", "esevai", "smartcard", "pan", "passport", "xerox", "printing", "bills", "fastag", "tickets"];
+const LINKS = [
+  { href: "/#services", label: "Services" },
+  { href: neededPath(), label: "Documents needed" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
+];
+
+// The footer is a printed counter receipt, with torn edges, line items and a
+// barcode, matching the xerox machine that opens the site.
+const BRANCH_HOURS = [HOURS.main, HOURS.thoppampatti];
 
 export default function Footer() {
-  const services = FOOTER_SERVICES.map((id) => SERVICES.find((s) => s.id === id)).filter(Boolean);
-
   return (
     <footer className="footer">
-      <div className="container footer-card">
-        <div className="cmyk-bar" aria-hidden="true" />
-        <div className="footer-grid">
-          <div className="footer-about-col">
-            <Brand />
-            <p className="footer-about">
-              Xerox shop, Aadhaar centre, e-Sevai centre and CSC on Rajendra Road, Palani. We help with documents,
-              online applications, payments and bookings at one counter.
+      <div className="container">
+        <div className="receipt">
+          <div className="receipt-head">
+            <p className="receipt-name">
+              <span lang="ta">ஸ்ரீ பழனியாண்டவர் ஜெராக்ஸ்</span>
+              <span className="en">{SITE.name}, Palani</span>
             </p>
-            <ul className="footer-badges">
-              <li className="b-aadhaar">Registered Aadhaar Centre</li>
-              <li className="b-esevai">TNEGA e-Sevai Centre</li>
-              <li className="b-csc">CSC (Common Service Centre)</li>
-            </ul>
+            <p className="receipt-thanks"><span lang="ta">நன்றி!</span> Thank you</p>
           </div>
 
-          <div>
-            <h4>Services</h4>
-            <ul className="footer-links">
-              {services.map((s) => <li key={s.id}><a href="/#services">{s.title}</a></li>)}
-            </ul>
-            <h4 className="footer-follow"><a href={neededPath()}>Documents needed</a></h4>
-            <ul className="footer-links">
-              {NEEDED.map((n) => <li key={n.slug}><a href={neededPath(n.slug)}>{n.en}</a></li>)}
-            </ul>
-          </div>
-
-          <div>
-            <h4>Contact</h4>
-            <address className="footer-contact">
-              <p>{SITE.addressLines[0]}<br />{SITE.addressLines[1]}</p>
-              <p>
-                {SITE.phones.map((p, i) => (
-                  <span key={p.tel}>{i > 0 && <br />}<a href={`tel:${p.tel}`}>{p.label}</a></span>
-                ))}
-              </p>
-              <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-            </address>
-          </div>
-
-          <div>
-            <h4>Reach us</h4>
-            <div className="footer-actions">
-              <a href={PRIMARY_TEL} className="btn btn-primary">Call {SITE.phones[0].label}</a>
-              <a href={SITE.whatsapp} target="_blank" rel="noopener" className="btn btn-whatsapp">
-                <Logo name="whatsapp" /> WhatsApp
-              </a>
-              <a href={SITE.mapsUrl} target="_blank" rel="noopener" className="btn btn-outline">
-                <Logo name="google-maps" /> Directions
-              </a>
+          <dl className="receipt-rows">
+            {BRANCHES.map((b, i) => (
+              <div key={b.en} className="receipt-row">
+                <dt><span lang="ta">{b.ta}</span><span className="en">{b.en}</span></dt>
+                <dd>
+                  <span>{b.addressEn}</span>
+                  <span className="receipt-phones">
+                    {b.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`}>☎ {p.label}</a>)}
+                  </span>
+                  {hoursLines(BRANCH_HOURS[i]).map((l) => <span key={l} className="receipt-hours">{l}</span>)}
+                </dd>
+              </div>
+            ))}
+            <div className="receipt-row">
+              <dt><span lang="ta">மின்னஞ்சல்</span><span className="en">Email</span></dt>
+              <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
             </div>
-            <h4 className="footer-follow">Follow us</h4>
-            <SocialLinks className="social-on-dark" />
-          </div>
-        </div>
+          </dl>
 
-        <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} {SITE.name}, Palani.</p>
-          <p>
-            Service availability, official approvals, processing times and charges depend on the relevant authorities,
-            service providers and applicable rules.
-          </p>
+          <div className="receipt-links">
+            <nav aria-label="Footer">
+              {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+              <a href={SITE.reviewUrl} target="_blank" rel="noopener" className="receipt-review">
+                <Logo name="google" size={16} /> Rate us on Google <span aria-hidden="true">★★★★★</span>
+              </a>
+            </nav>
+            <div className="receipt-apps">
+              <SocialLinks />
+              <InstallApp />
+            </div>
+          </div>
+
+          <div className="receipt-foot">
+            <span className="barcode" aria-hidden="true" />
+            <p>© {new Date().getFullYear()} {SITE.name}, Palani.</p>
+            <p className="receipt-legal"><a href="/terms">Terms &amp; Conditions</a> · <a href="/privacy">Privacy Policy</a> · <a href="/print">Print from your phone</a> · <a href="/sitemap">Sitemap</a></p>
+            <p className="receipt-note">
+              Service availability, official approvals, processing times and charges depend on the relevant authorities,
+              service providers and applicable rules.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

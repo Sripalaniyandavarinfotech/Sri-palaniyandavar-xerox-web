@@ -1,41 +1,72 @@
 import { PRIMARY_TEL, SITE } from "../data/site";
-import Copier from "./Copier";
+import { neededPath } from "../data/needed";
 import Logo from "./Logo";
+import ServiceIcon from "./ServiceIcon";
+
+// The hero asks "What do you need today?" and answers it with big task
+// buttons, so someone who doesn't know where to start can tap their task.
+// Service buttons open that service's details (#svc-<id>, handled in
+// Services.jsx); "Certificates" goes to the document checklists.
+const TASKS = [
+  { href: "#svc-xerox", icon: "copier", ta: "ஜெராக்ஸ் & பிரிண்ட்", en: "Xerox & print" },
+  { href: "#svc-aadhaar", icon: "fingerprint", ta: "ஆதார் திருத்தம்", en: "Aadhaar update" },
+  { href: neededPath(), icon: "certificate", ta: "சான்றிதழ்கள்", en: "Certificates" },
+  { href: "#svc-bills", icon: "bulb", ta: "பில் & ரீசார்ஜ்", en: "Pay a bill" },
+  { href: "#svc-upi", icon: "bank", ta: "பணப் பரிமாற்றம்", en: "Send money" },
+  { href: "#svc-tickets", icon: "train", ta: "டிக்கெட் முன்பதிவு", en: "Book tickets" },
+];
 
 export default function Hero() {
   return (
     <section className="hero" id="home">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <h1>
-            <span className="hero-en">Sri Palaniyandavar Xerox</span>
-            <span className="hero-ta" lang="ta">ஸ்ரீ பழனியாண்டவர் ஜெராக்ஸ்</span>
-          </h1>
-          <p className="hero-role">Xerox shop, Aadhaar centre, e-Sevai centre and CSC in Palani</p>
-          <p className="hero-lede">
-            Photocopies and printouts, Aadhaar updates, e-Sevai applications, bill payments, banking and ticket
-            bookings, all at one counter on Rajendra Road. Call before you come and we'll tell you what to bring.
-          </p>
-          <ul className="hero-badges">
-            <li className="b-aadhaar">Registered Aadhaar Centre</li>
-            <li className="b-esevai">TNEGA e-Sevai Centre</li>
-            <li className="b-csc">CSC (Common Service Centre)</li>
-          </ul>
-          <div className="hero-actions">
-            <a href={PRIMARY_TEL} className="btn btn-primary">Call {SITE.phones[0].label}</a>
-            <a href={SITE.whatsapp} target="_blank" rel="noopener" className="btn btn-whatsapp">
-              <Logo name="whatsapp" /> WhatsApp us
-            </a>
-            <a href={SITE.mapsUrl} target="_blank" rel="noopener" className="btn btn-outline">
-              <Logo name="google-maps" /> Get directions
-            </a>
+      <div className="container hero-wrap">
+        {/* The shop's name board, now a slim band across the top */}
+        <div className="board">
+          <div className="board-inner">
+            <h1>
+              <span className="board-ta paint" lang="ta">ஸ்ரீ பழனியாண்டவர் ஜெராக்ஸ்</span>
+              <span className="board-en">Sri Palaniyandavar Xerox, Palani</span>
+            </h1>
+            <p className="board-roles">Aadhaar centre · e-Sevai centre · CSC</p>
           </div>
         </div>
-        <div className="hero-art">
-          <Copier />
+
+        <div className="hero-ask">
+          <h2>
+            <span lang="ta">இன்று உங்களுக்கு என்ன வேண்டும்?</span>
+            <span className="en">What do you need today?</span>
+          </h2>
+          <ul className="tasks">
+            {TASKS.map((t) => (
+              <li key={t.en}>
+                <a className="task" href={t.href}>
+                  <span className="task-icon" aria-hidden="true"><ServiceIcon name={t.icon} /></span>
+                  <span className="task-name">
+                    <span lang="ta">{t.ta}</span>
+                    <span className="en">{t.en}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="hero-more">
+            Something else? <a href="#services">See all services</a> or call us and ask.
+          </p>
+        </div>
+
+        <div className="hero-foot">
+          <div className="hero-actions">
+            <a href={PRIMARY_TEL} className="btn btn-marigold">Call {SITE.phones[0].label}</a>
+            <a href={SITE.whatsapp} target="_blank" rel="noopener" className="btn btn-whatsapp">
+              <Logo name="whatsapp" /> WhatsApp
+            </a>
+          </div>
+          <p className="hero-where">
+            <Logo name="google-maps" />
+            <span>Rajendra Cross Rd, opp. to Sanjay Hospital, Indra Nagar, Palani. Branch office in Thoppampatti.</span>
+          </p>
         </div>
       </div>
-      <div className="cmyk-bar" aria-hidden="true" />
     </section>
   );
 }

@@ -1,0 +1,123 @@
+<!-- Page loader: a xerox machine making one copy. vite.config.js puts this
+     in the page before the app's own code, so it shows at once. It only plays
+     on the home page, once per visit: the script below hides it everywhere
+     else before it is drawn. src/main.jsx fades it out after one copy; if the
+     app never starts, the CSS hides it by itself. -->
+<style>
+  #loader {
+    position: fixed; inset: 0; z-index: 100;
+    display: grid; place-content: center; justify-items: center; gap: 18px;
+    background: #0b5e66; color: #fff; text-align: center;
+    font-family: "Anek Tamil", "Mukta Malar", system-ui, sans-serif;
+    transition: opacity .45s ease, visibility .45s;
+    animation: loader-autohide .4s ease 7s forwards;
+  }
+  #loader.loader-done { opacity: 0; visibility: hidden; }
+  .no-loader #loader { display: none; }
+  #loader svg { width: clamp(160px, 22vw, 300px); height: auto; overflow: visible; }
+  #loader .l-line { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  #loader .l-slot { fill: #073f45; stroke: #fff; stroke-width: 3; }
+  #loader .l-glow { fill: #7fe3ff; opacity: .35; }
+  #loader .l-bar { fill: #7fe3ff; }
+  #loader .l-led { fill: #3fcf7a; }
+  #loader .l-paper { fill: #f6a91b; stroke: #073f45; stroke-width: 2; }
+  #loader .l-text { fill: none; stroke: #073f45; stroke-width: 3; stroke-linecap: round; }
+  #loader .l-name { font-weight: 800; font-stretch: 80%; font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.1; }
+  #loader .l-sub { font-family: "Mukta Malar", system-ui, sans-serif; font-size: .95rem; color: #bfe0dc; }
+  #loader .l-scan, #loader .l-copy { transform-box: view-box; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* One unhurried copy every 3.2s: the light sweeps the glass, then the copy slides out. */
+    #loader .l-scan { animation: l-scan 3.2s ease-in-out infinite; }
+    #loader .l-copy { animation: l-copy 3.2s ease-in-out infinite; }
+    #loader .l-led { animation: l-led 1.6s steps(1) infinite; }
+  }
+  @keyframes l-scan { 0% { translate: 0 0; } 45% { translate: 112px 0; } 55%, 100% { translate: 0 0; opacity: .0; } }
+  @keyframes l-copy { 0%, 45% { translate: 0 -46px; opacity: 1; } 80% { translate: 0 0; opacity: 1; } 100% { translate: 0 0; opacity: 0; } }
+  @keyframes l-led { 50% { fill: #f6a91b; } }
+  @keyframes loader-autohide { to { opacity: 0; visibility: hidden; } }
+</style>
+<script>
+  // Home page, first time this visit only; anywhere else, hide it before it's drawn.
+  (function () {
+    var home = /^\/(index\.html)?$/.test(location.pathname);
+    var seen = false;
+    try { seen = sessionStorage.getItem("loader-seen") === "1"; } catch (e) {}
+    if (!home || seen) document.documentElement.classList.add("no-loader");
+    // The print and admin pages load their own code: show the page loader meanwhile.
+    if (/^\/(print|admin)\/?$/.test(location.pathname)) document.documentElement.classList.add("page-loading");
+  })();
+</script>
+<style>
+  /* Page loader for /print and /admin (src/pageLoader.js removes it once the page is ready). */
+  #page-loader { display: none; }
+  .page-loading #page-loader {
+    position: fixed; inset: 0; z-index: 90; display: grid; align-content: start; justify-items: center; gap: 14px;
+    padding: 28px 16px; background: #f3f7f6; color: #0d2b2d; text-align: center; overflow: hidden;
+    font-family: "Anek Tamil", "Mukta Malar", system-ui, sans-serif; transition: opacity .35s ease, visibility .35s;
+  }
+  #page-loader.pl-done { opacity: 0; visibility: hidden; }
+  #page-loader .pl-printer { width: 110px; height: auto; margin-top: 4vh; overflow: visible; }
+  #page-loader .pl-body { fill: #0b5e66; } #page-loader .pl-slot { fill: #073f45; } #page-loader .pl-led { fill: #3fcf7a; }
+  #page-loader .pl-sheet { fill: #fff; stroke: #0b5e66; stroke-width: 2; }
+  #page-loader .pl-lines { fill: none; stroke: #b9cfcd; stroke-width: 3; stroke-linecap: round; }
+  #page-loader .pl-title { margin: 0; font-weight: 800; font-size: 1.15rem; }
+  #page-loader .pl-title span { display: block; font-weight: 600; font-size: .95rem; color: #5b6b6a; }
+  #page-loader .pl-cards { display: grid; gap: 12px; width: min(560px, 100%); margin-top: 8px; }
+  #page-loader .pl-card { height: 92px; border-radius: 14px; background: linear-gradient(90deg, #e3ecea 0%, #f6faf9 40%, #e3ecea 80%) 0 0 / 300% 100%; }
+  #page-loader .pl-card:first-child { height: 150px; }
+  #page-loader .pl-slow { visibility: hidden; opacity: 0; margin: 0; padding: 10px 14px; border-radius: 12px; background: #fff4d6; color: #7a5200; font-size: .95rem; }
+  #page-loader .pl-slow button { margin-left: 6px; padding: 4px 12px; border: 0; border-radius: 999px; background: #0b5e66; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .page-loading #page-loader .pl-slow { animation: pl-show 0s 8s forwards; }
+  @keyframes pl-show { to { visibility: visible; opacity: 1; } }
+  @media (prefers-reduced-motion: no-preference) {
+    #page-loader .pl-sheet { animation: pl-feed 1.4s ease-in-out infinite; }
+    #page-loader .pl-card { animation: pl-shine 1.4s linear infinite; }
+    #page-loader .pl-led { animation: pl-led .7s steps(1) infinite; }
+  }
+  @keyframes pl-feed { 0% { translate: 0 -18px; } 60%, 100% { translate: 0 0; } }
+  @keyframes pl-shine { to { background-position: -150% 0; } }
+  @keyframes pl-led { 50% { fill: #f6a91b; } }
+</style>
+<div id="page-loader" role="status" aria-live="polite">
+  <svg class="pl-printer" viewBox="0 0 120 100" aria-hidden="true">
+    <g class="pl-sheet-g"><rect class="pl-sheet" x="34" y="4" width="52" height="44" rx="3" /></g>
+    <rect class="pl-body" x="8" y="40" width="104" height="44" rx="10" />
+    <rect class="pl-slot" x="28" y="46" width="64" height="7" rx="3.5" />
+    <circle class="pl-led" cx="96" cy="66" r="4.5" />
+    <path class="pl-lines" d="M26 92 H94" />
+  </svg>
+  <p class="pl-title">அச்சுப் பக்கம் திறக்கிறது…<span>Opening the page…</span></p>
+  <p class="pl-slow">Slow internet. Still loading… <span lang="ta">இணையம் மெதுவாக உள்ளது.</span><button type="button" onclick="location.reload()">Try again</button></p>
+  <div class="pl-cards" aria-hidden="true"><div class="pl-card"></div><div class="pl-card"></div><div class="pl-card"></div></div>
+</div>
+<div id="loader" role="status" aria-label="Loading">
+  <svg viewBox="0 0 200 196" aria-hidden="true">
+    <defs>
+      <clipPath id="l-out"><rect x="0" y="84" width="200" height="60" /></clipPath>
+    </defs>
+    <!-- lid and scanner -->
+    <path class="l-line" d="M34 30 H166 Q170 30 170 34 V42 H30 V34 Q30 30 34 30 Z" />
+    <path class="l-line" d="M30 42 H170 V58 H30 Z" />
+    <!-- scan light moving across the glass -->
+    <g class="l-scan">
+      <rect class="l-glow" x="34" y="44" width="26" height="12" rx="4" />
+      <rect class="l-bar" x="44" y="44" width="6" height="12" rx="2" />
+    </g>
+    <!-- body, control panel, drawers, feet -->
+    <path class="l-line" d="M30 58 H170 V168 Q170 174 164 174 H36 Q30 174 30 168 Z" />
+    <path class="l-line" d="M170 46 H186 Q190 46 190 50 V58 H170" />
+    <path class="l-line" d="M30 124 H170 M30 148 H170 M90 136 H110 M90 160 H110" />
+    <path class="l-line" d="M42 174 V184 H54 V174 M146 174 V184 H158 V174" />
+    <circle class="l-led" cx="156" cy="70" r="4" />
+    <!-- output slot, and the copy coming out of it -->
+    <rect class="l-slot" x="56" y="78" width="88" height="7" rx="3.5" />
+    <g clip-path="url(#l-out)">
+      <g class="l-copy">
+        <rect class="l-paper" x="66" y="84" width="68" height="34" rx="2" />
+        <path class="l-text" d="M74 94 H112 M74 102 H124 M74 110 H104" />
+      </g>
+    </g>
+  </svg>
+  <p class="l-name" lang="ta">ஸ்ரீ பழனியாண்டவர் ஜெராக்ஸ்</p>
+  <p class="l-sub">Sri Palaniyandavar Xerox</p>
+</div>

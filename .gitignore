@@ -38,5 +38,8 @@ lerna-debug.log*
 .DS_Store
 Thumbs.db
 
+# Playwright test run output (logs, snapshots, screenshots)
+.playwright-mcp/
+
 # Optional AI / Agent tooling cache
 # .claude/

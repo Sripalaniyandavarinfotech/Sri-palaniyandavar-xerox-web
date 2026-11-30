@@ -25,6 +25,20 @@
       "port": 4173
     },
     {
+      "name": "shop-admin-test",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "VITE_SUPABASE_URL=https://mock-db.supabase.test",
+        "VITE_SUPABASE_ANON_KEY=test-anon-key",
+        "npx",
+        "vite",
+        "--port",
+        "5176",
+        "--strictPort"
+      ],
+      "port": 5176
+    },
+    {
       "name": "static-site",
       "runtimeExecutable": "python3",
       "runtimeArgs": [

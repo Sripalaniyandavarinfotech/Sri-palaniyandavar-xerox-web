@@ -240,8 +240,8 @@ export const BRANCHES = [
   {
     ta: "முதன்மைக் கடை",
     en: "Main Branch",
-    addressTa: "40, PKGR காம்ப்ளக்ஸ், அரசு மருத்துவமனை எதிரில், இராஜேந்திரா ரோடு, பழனி – 624 601.",
-    addressEn: "40, PKGR Complex, Opposite Government Hospital, Rajendra Road, Palani – 624 601.",
+    addressTa: "இராஜேந்திரா கிராஸ் ரோடு, சஞ்சய் மருத்துவமனை எதிரில், இந்திரா நகர், பழனி, தமிழ்நாடு – 624 601.",
+    addressEn: "Rajendra Cross Rd, opp. to Sanjay Hospital, Indra Nagar, Palani, Tamil Nadu – 624 601.",
     phones: [
       { label: "98436 66944", tel: "+919843666944" },
       { label: "72002 59009", tel: "+917200259009" },
