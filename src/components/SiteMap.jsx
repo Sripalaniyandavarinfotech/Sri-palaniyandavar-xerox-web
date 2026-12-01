@@ -74,14 +74,23 @@ export default function SiteMap() {
             <section className="sm-block" aria-labelledby="sm-print">
               <h2 id="sm-print"><span className="sm-num">{GROUPS.length + 3}</span> Print from your phone <small lang="ta">போனிலிருந்து பிரிண்ட்</small></h2>
               <ul>
-                <Item href="/print" ta="கோப்பை அனுப்பி பிரிண்ட் செய்ய" en="Send a file to print" note="PDF, Word or photos · pay at the counter" />
+                <Item href="/qr-printing" ta="QR பிரிண்டிங் – பழனியில் முதல் முறையாக" en="QR printing: how it works" note="First in Palani · steps, price and questions" />
+                <Item href="/print" ta="கோப்பை அனுப்பி பிரிண்ட் செய்ய" en="Send a file to print" note="Palani (main shop) · PDF, Word or photos" />
+                <Item href="/print?b=thoppampatti" ta="தொப்பம்பட்டி கிளை" en="Send a file to print: Thoppampatti branch" note="Collect it at the Thoppampatti branch" />
+              </ul>
+            </section>
+
+            <section className="sm-block" aria-labelledby="sm-site">
+              <h2 id="sm-site"><span className="sm-num">{GROUPS.length + 4}</span> About this website <small lang="ta">இணையதளம் பற்றி</small></h2>
+              <ul>
                 <Item href="/terms" ta="விதிமுறைகள்" en="Terms & Conditions" />
                 <Item href="/privacy" ta="தனியுரிமைக் கொள்கை" en="Privacy Policy" />
+                <Item href="/sitemap" ta="தள வரைபடம்" en="Sitemap (this page)" />
+                <Item href="/sitemap.xml" ta="தேடுபொறிகளுக்கு" en="Sitemap file for search engines" note="sitemap.xml" />
+                <Item href="/admin" ta="கடை ஊழியர்களுக்கு மட்டும்" en="Admin (shop staff only)" note="Print queue, prices, notices · needs a staff login" />
               </ul>
             </section>
           </div>
-
-          <p className="legal-other">For search engines: <a href="/sitemap.xml">sitemap.xml</a></p>
         </div>
       </main>
       <Footer />

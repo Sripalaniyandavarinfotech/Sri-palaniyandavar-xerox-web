@@ -364,7 +364,7 @@ export function QrSticker() {
         url,
         branch: branch === "thoppampatti" ? "Thoppampatti" : "Palani",
         phone: SITE.phones[0].label,
-        address: branch === "thoppampatti" ? ["Thoppampatti branch", "Main shop: Rajendra Cross Rd, Palani"] : SITE.addressLines,
+        address: branch === "thoppampatti" ? ["1/55, Palani Road,", "Opposite Union Office, Thoppampatti"] : SITE.addressLines,
         bwPrice: prices.bw_a4,
       });
       const a = document.createElement("a");
@@ -406,6 +406,7 @@ export function QrSticker() {
       </div>
       <div className="qs-sticker" aria-label="Sticker preview">
         <p className="qs-name" lang="ta">ஸ்ரீ பழனியாண்டவர் ஜெராக்ஸ்</p>
+        <p className="qs-first">★ First in Palani · பழனியில் முதல் முறையாக</p>
         <p className="qs-title">Print from your phone<span lang="ta">உங்கள் போனிலிருந்து பிரிண்ட் செய்யுங்கள்</span></p>
         {qr && <img src={qr} alt={`QR code for ${url}`} width="320" height="320" />}
         <ol className="qs-steps">
@@ -414,6 +415,7 @@ export function QrSticker() {
           <li><span><b>Get a token</b> and pay at the counter<small lang="ta">டோக்கன் பெற்று கவுண்டரில் பணம் செலுத்தவும்</small></span></li>
         </ol>
         <p className="qs-tip">📲 Tip: add us to your phone, then share PDFs straight from WhatsApp</p>
+        <p className="qs-ac">❄️ AC shop with seating: relax while we print</p>
         <p className="qs-foot">{prices.bw_a4 != null && <>B&W A4 {rupees(prices.bw_a4)} per sheet · </>}Mon–Sat 10 am – 8 pm</p>
       </div>
     </div>

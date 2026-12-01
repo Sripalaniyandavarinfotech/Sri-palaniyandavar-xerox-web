@@ -85,6 +85,16 @@ export async function makeQrPoster({ url, branch, phone, address, bwPrice }) {
   g.fillText(`Xerox · Printing · Aadhaar · e-Sevai · ${branch}`, mm(34), mm(24.5));
   g.globalAlpha = 1;
 
+  // "First in Palani" ribbon, top right
+  font(800, 4.2, DISPLAY);
+  const ribbon = "★ FIRST IN PALANI";
+  const rw = g.measureText(ribbon).width / PX + 9;
+  g.fillStyle = C.marigold;
+  roundRect(g, mm(W_MM - 14 - rw), mm(11), mm(rw), mm(9), mm(4.5)); g.fill();
+  g.fillStyle = C.deep; g.textAlign = "center";
+  g.fillText(ribbon, mm(W_MM - 14 - rw / 2), mm(17.2));
+  g.textAlign = "left"; g.fillStyle = "#fff";
+
   // Headline
   font(800, 14, DISPLAY);
   g.fillText("Skip the queue.", mm(14), mm(44));
@@ -140,7 +150,7 @@ export async function makeQrPoster({ url, branch, phone, address, bwPrice }) {
 
   // Badges (chips), centred rows
   y += boxH + 6;
-  const chips = ["📄 PDF, Word & photos", "🪪 ID card & passport photos", "🛡 Every file safety-checked", "💳 Pay by UPI or cash", ...(bwPrice != null ? [`B&W A4 ₹${bwPrice} per sheet`] : []), "🗑 Files deleted after printing"];
+  const chips = ["📄 PDF, Word & photos", "🪪 ID card & passport photos", "🛡 Every file safety-checked", "💳 Pay by UPI or cash", "❄️ AC shop with seating", ...(bwPrice != null ? [`B&W A4 ₹${bwPrice} per sheet`] : []), "🗑 Files deleted after printing"];
   font(700, 3.9);
   const chipH = 8, chipGap = 2.5, maxRow = W_MM - 28;
   const widths = chips.map((c) => g.measureText(c).width / PX + 8);

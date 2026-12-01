@@ -6,6 +6,7 @@ import ErrorPage from "./components/ErrorPage";
 import Needed from "./components/Needed";
 import Legal from "./components/Legal";
 import SiteMap from "./components/SiteMap";
+import QrPrinting from "./components/QrPrinting";
 import { NEEDED, NEEDED_BASE } from "./data/needed";
 import "./index.css";
 
@@ -27,6 +28,7 @@ function route() {
   if (path === "/terms") return <Legal which="terms" />;
   if (path === "/privacy") return <Legal which="privacy" />;
   if (path === "/sitemap") return <SiteMap />;
+  if (path === "/qr-printing") return <QrPrinting />;
   if (path === NEEDED_BASE) return <Needed />;
   if (path.startsWith(`${NEEDED_BASE}/`)) {
     const slug = path.slice(NEEDED_BASE.length + 1);

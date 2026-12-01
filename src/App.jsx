@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import WhyUs from "./components/WhyUs";
 import Services from "./components/Services";
 import DocsTeaser from "./components/DocsTeaser";
 import Steps from "./components/Steps";
@@ -17,6 +18,7 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <WhyUs />
         <Services />
         <DocsTeaser />
         <Steps />

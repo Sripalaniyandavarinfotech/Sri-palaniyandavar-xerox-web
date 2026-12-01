@@ -51,10 +51,11 @@ function ServiceDialog({ service, onClose }) {
         {service.printOnline && (
           <a href="/print" className="svc-print">
             <span className="svc-print-icon" aria-hidden="true">📱</span>
-            <span><strong>Print from your phone</strong><small>Send your PDF or photo now, collect it at the counter. No waiting.</small></span>
+            <span><strong>Print from your phone · first in Palani</strong><small>Send your PDF or photo now, collect it at the counter. No waiting.</small></span>
             <span className="svc-print-go" aria-hidden="true">→</span>
           </a>
         )}
+        <p className="svc-ac">❄️ <b>AC shop with seating</b> · sit and relax while we do your work <span lang="ta">· AC கடை, இருக்கை வசதி</span></p>
         <a href={PRIMARY_TEL} className="btn btn-primary">Call to check documents</a>
       </div>
     </dialog>

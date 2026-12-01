@@ -12,6 +12,18 @@ export default class ErrorBoundary extends Component {
 
   componentDidCatch(error, info) {
     console.error("Site crashed:", error, info?.componentStack);
+    // After a new version goes live, a page opened earlier can fail to download
+    // one of its parts. Reload once to get the new version (not again within a minute).
+    const stale = /dynamically imported module|Importing a module script failed|Failed to fetch|ChunkLoadError/i.test(String(error?.message || error));
+    if (stale && navigator.onLine !== false) {
+      try {
+        const last = Number(sessionStorage.getItem("reloaded-for-update") || 0);
+        if (Date.now() - last > 60_000) {
+          sessionStorage.setItem("reloaded-for-update", String(Date.now()));
+          window.location.reload();
+        }
+      } catch { /* storage blocked: just show the message */ }
+    }
   }
 
   render() {

@@ -64,7 +64,7 @@ export default function Footer() {
           <div className="receipt-foot">
             <span className="barcode" aria-hidden="true" />
             <p>© {new Date().getFullYear()} {SITE.name}, Palani.</p>
-            <p className="receipt-legal"><a href="/terms">Terms &amp; Conditions</a> · <a href="/privacy">Privacy Policy</a> · <a href="/print">Print from your phone</a> · <a href="/sitemap">Sitemap</a></p>
+            <p className="receipt-legal"><a href="/terms">Terms &amp; Conditions</a> · <a href="/privacy">Privacy Policy</a> · <a href="/print">Print from your phone</a> · <a href="/qr-printing">QR printing</a> · <a href="/sitemap">Sitemap</a></p>
             <p className="receipt-note">
               Service availability, official approvals, processing times and charges depend on the relevant authorities,
               service providers and applicable rules.

@@ -1,5 +1,6 @@
 import { PRIMARY_TEL, SITE } from "../data/site";
 import { neededPath } from "../data/needed";
+import { QR_PAGE } from "../data/highlights";
 import Logo from "./Logo";
 import ServiceIcon from "./ServiceIcon";
 
@@ -30,6 +31,22 @@ export default function Hero() {
             <p className="board-roles">Aadhaar centre · e-Sevai centre · CSC</p>
           </div>
         </div>
+
+        {/* What's special about the shop */}
+        <ul className="hero-badges">
+          <li>
+            <a href={QR_PAGE} className="hero-badge is-qr">
+              <span aria-hidden="true">📱</span>
+              <span><b lang="ta">பழனியில் முதல் முறையாக QR பிரிண்டிங்</b><small>First in Palani: QR printing</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="#why" className="hero-badge is-ac">
+              <span aria-hidden="true">❄️</span>
+              <span><b lang="ta">முழுவதும் AC கடை · இருக்கை வசதி</b><small>Fully air-conditioned shop with seating</small></span>
+            </a>
+          </li>
+        </ul>
 
         <div className="hero-ask">
           <h2>

@@ -25,6 +25,14 @@ export default function About() {
             <p>
               If you're not comfortable with online forms, we'll fill them in with you and explain the next step.
             </p>
+            <p>
+              We are the <strong>first shop in Palani with QR printing</strong>: scan the code at the counter, send your file from your
+              phone, and collect the print with a token. The shop is <strong>fully air-conditioned with seating</strong>, so you can sit,
+              relax and finish your work peacefully while we do it.
+            </p>
+            <p lang="ta">
+              பழனியில் முதல் முறையாக QR பிரிண்டிங் வசதி. முழுவதும் AC கடை, அமர இருக்கைகள் உண்டு. நிம்மதியாக உங்கள் வேலையை முடிக்கலாம்.
+            </p>
             <p className="muted">
               Official approvals, processing times and fees are set by the relevant departments and service providers.
             </p>

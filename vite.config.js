@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import { NEEDED, neededPath } from "./src/data/needed.js";
 import { SITE } from "./src/data/site.js";
 import { shopJsonLd } from "./src/data/seo.js";
+import { QR_FAQ } from "./src/data/highlights.js";
 
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -91,6 +92,21 @@ function neededPages() {
         .replace(/<title>[\s\S]*?<\/title>/, "<title>Print from your phone – Sri Palaniyandavar Xerox</title>")
         .replace("</head>", '  <meta name="robots" content="noindex" />\n</head>'));
 
+      // /qr-printing: what QR printing is, with its questions as FAQ data for Google.
+      {
+        const title = "QR printing in Palani – first in Palani | Sri Palaniyandavar Xerox";
+        const desc = "First QR printing shop in Palani: scan the QR, send your PDF, Word file or photo from your phone, and collect the print with a token. ₹3 per A4 sheet. Fully air-conditioned shop with seating.";
+        const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: QR_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+        const out = resolve(dist, "qr-printing/index.html");
+        mkdirSync(dirname(out), { recursive: true });
+        writeFileSync(out, base
+          .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`)
+          .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${escape(desc)}" />`)
+          .replace(`<link rel="canonical" href="${SITE.url}/" />`, `<link rel="canonical" href="${SITE.url}/qr-printing" />`)
+          .replace(`<meta property="og:url" content="${SITE.url}/" />`, `<meta property="og:url" content="${SITE.url}/qr-printing" />`)
+          .replace("</head>", `  <meta property="og:title" content="${escape(title)}" />\n  <meta property="og:description" content="${escape(desc)}" />\n  <script type="application/ld+json">${JSON.stringify(faq)}</script>\n</head>`));
+      }
+
       // Terms and Privacy pages, each with its own title and description.
       for (const [slug, title, desc] of [
         ["terms", "Terms & Conditions – Phone printing | Sri Palaniyandavar Xerox", "Terms for sending files to print from your phone at Sri Palaniyandavar Xerox, Palani: what you may send, prices, payment at the counter, collection and cancellation."],
@@ -119,6 +135,7 @@ function neededPages() {
       const today = new Date().toISOString().slice(0, 10);
       const entries = [
         { path: "/", changefreq: "weekly", priority: "1.0", image: { loc: `${SITE.url}/logo.webp`, title: SITE.name } },
+        { path: "/qr-printing", changefreq: "monthly", priority: "0.9" },
         { path: neededPath(), changefreq: "monthly", priority: "0.8" },
         ...NEEDED.map((n) => ({ path: neededPath(n.slug), changefreq: "monthly", priority: "0.7" })),
         { path: "/terms", changefreq: "yearly", priority: "0.3" },

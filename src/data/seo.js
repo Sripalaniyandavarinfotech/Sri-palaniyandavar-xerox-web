@@ -31,7 +31,12 @@ export function shopJsonLd() {
     name: SITE.name,
     alternateName: ["ஸ்ரீ பழனியாண்டவர் ஜெராக்ஸ்", "SRI PALANIYANDAVER XEROX"],
     description:
-      "Xerox and printing shop, registered Aadhaar centre, TNEGA e-Sevai centre and CSC (Common Service Centre) in Palani: photocopies, printouts, Aadhaar updates, government certificates, bill payments, money transfer and ticket booking.",
+      "First QR printing shop in Palani (send files from your phone, collect the print with a token). Fully air-conditioned shop with seating. Xerox and printing, registered Aadhaar centre, TNEGA e-Sevai centre and CSC (Common Service Centre): photocopies, printouts, Aadhaar updates, government certificates, bill payments, money transfer and ticket booking.",
+    amenityFeature: [
+      { "@type": "LocationFeatureSpecification", name: "Air conditioning", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Seating area", value: true },
+      { "@type": "LocationFeatureSpecification", name: "QR code printing from your phone", value: true },
+    ],
     url: SITE.url,
     image: `${SITE.url}/logo.webp`,
     logo: `${SITE.url}/logo.webp`,
@@ -51,7 +56,7 @@ export function shopJsonLd() {
     openingHoursSpecification: openingHours(HOURS.main),
     areaServed: ["Palani", "Thoppampatti", "Dindigul district"],
     sameAs: [SITE.instagram, SITE.facebook, SITE.mapsUrl],
-    knowsAbout: ["Xerox", "Photocopy", "Printing", "Aadhaar update", "e-Sevai", "Community certificate", "Ration card", "PAN card", "Passport", "Bill payment", "Money transfer", "Train tickets"],
+    knowsAbout: ["QR printing", "Print from phone", "Xerox", "Photocopy", "Printing", "Aadhaar update", "e-Sevai", "Community certificate", "Ration card", "PAN card", "Passport", "Bill payment", "Money transfer", "Train tickets"],
     department: [
       {
         "@type": "LocalBusiness",

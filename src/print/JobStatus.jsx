@@ -1,4 +1,5 @@
 import InstallApp from "../components/InstallApp";
+import { PaperJam } from "../components/ErrorPage";
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { jobLabel, jobStatus, loadPayment, sayPaid, upiLink } from "./api";
@@ -108,7 +109,8 @@ function OrderStatus({ ids, onNew }) {
   const found = jobs.filter(Boolean);
   if (!found.length) {
     return (
-      <div className="pr-card pr-center">
+      <div className="pr-card pr-center pr-notfound">
+        <PaperJam />
         <h1>Order not found</h1>
         <p>These print jobs don't exist or were removed. Files are deleted 2 hours after printing.</p>
         <button type="button" className="btn btn-primary" onClick={onNew}>Print something</button>
@@ -144,6 +146,7 @@ function OrderStatus({ ids, onNew }) {
       <UpiPay jobs={found} />
       {error && <p className="pr-error">{error}</p>}
       <p className="pr-muted pr-center">Keep this page open, or come back to it: it updates by itself.</p>
+      <p className="pr-ac-note">❄️ Sit and relax in our AC shop, or come back when your token is ready. <span lang="ta">AC கடையில் அமர்ந்து காத்திருக்கலாம்.</span></p>
       <button type="button" className="btn btn-outline pr-wide" onClick={onNew}>Print something else</button>
     </div>
   );
@@ -179,7 +182,8 @@ function OneJob({ id, onNew }) {
   if (job === undefined) return <p className="pr-muted pr-center">Loading your print job…</p>;
   if (job === null) {
     return (
-      <div className="pr-card pr-center">
+      <div className="pr-card pr-center pr-notfound">
+        <PaperJam />
         <h1>Job not found</h1>
         <p>This print job doesn't exist or was removed. Files are deleted 2 hours after printing.</p>
         <button type="button" className="btn btn-primary" onClick={onNew}>Print something</button>
@@ -224,6 +228,7 @@ function OneJob({ id, onNew }) {
       <UpiPay jobs={[{ ...job, id }]} />
       {error && <p className="pr-error">{error}</p>}
       <p className="pr-muted pr-center">Keep this page open, or come back to it: it updates by itself.</p>
+      <p className="pr-ac-note">❄️ Sit and relax in our AC shop, or come back when your token is ready. <span lang="ta">AC கடையில் அமர்ந்து காத்திருக்கலாம்.</span></p>
       <button type="button" className="btn btn-outline pr-wide" onClick={onNew}>Print something else</button>
       {!window.matchMedia("(display-mode: standalone)").matches && /android/i.test(navigator.userAgent) && (
         <div className="pr-card pr-app-tip">
